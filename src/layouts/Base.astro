@@ -1,0 +1,33 @@
+---
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'ミヤモトのいい波乗りたいラジオ - ポッドキャスト & ブログ' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="icon" href={`${base}favicon.svg`} />
+  <link rel="alternate" type="application/rss+xml" title="Podcast RSS" href={`${base}feed/podcast.xml`} />
+  <link rel="alternate" type="application/rss+xml" title="Blog RSS" href={`${base}feed/blog.xml`} />
+  <title>{title}</title>
+</head>
+<body>
+  <Header />
+  <main class="container">
+    <slot />
+  </main>
+  <footer class="container" style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid var(--color-border);color:var(--color-muted);font-size:0.8rem;">
+    <p>&copy; 2026 ミヤモトのいい波乗りたいラジオ</p>
+  </footer>
+</body>
+</html>

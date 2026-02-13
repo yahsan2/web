@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { getCollection } from 'astro:content';
+
+const episodes = (await getCollection('episodes'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<Base title="ポッドキャスト - いい波乗りたいラジオ">
+  <h1>ポッドキャスト</h1>
+  {episodes.length === 0 && <p style="color:var(--color-muted);">エピソードはまだありません。</p>}
+  {episodes.map(ep => (
+    <EpisodeCard title={ep.data.title} slug={ep.id} date={ep.data.date} description={ep.data.description} type="podcast" />
+  ))}
+</Base>

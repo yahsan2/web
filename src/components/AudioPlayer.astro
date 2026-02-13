@@ -1,0 +1,15 @@
+---
+interface Props {
+  src?: string;
+  title: string;
+}
+const { src, title } = Astro.props;
+---
+{src && (
+  <div style="background:#f5f5f4;border-radius:8px;padding:1rem;margin:1rem 0;">
+    <p style="font-weight:600;margin-bottom:0.5rem;">{title}</p>
+    <audio controls preload="metadata" style="width:100%;">
+      <source src={src} type="audio/mpeg" />
+    </audio>
+  </div>
+)}

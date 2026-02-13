@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import { getCollection } from 'astro:content';
+
+const episodes = (await getCollection('episodes'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 5);
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 5);
+---
+<Base title="ミヤモトのいい波乗りたいラジオ">
+  <h1>ミヤモトのいい波乗りたいラジオ</h1>
+  <p style="color:var(--color-muted);margin-bottom:2rem;">
+    サーフィン好きのミヤモトがお届けするポッドキャスト。テクノロジー、ライフスタイル、人生について語ります。
+  </p>
+
+  <section>
+    <h2>最新エピソード</h2>
+    {episodes.length === 0 && <p style="color:var(--color-muted);">承認済みのエピソードはまだありません。</p>}
+    {episodes.map(ep => (
+      <EpisodeCard title={ep.data.title} slug={ep.id} date={ep.data.date} description={ep.data.description} type="podcast" />
+    ))}
+  </section>
+
+  <section style="margin-top:2rem;">
+    <h2>最新ブログ</h2>
+    {posts.length === 0 && <p style="color:var(--color-muted);">承認済みのブログ記事はまだありません。</p>}
+    {posts.map(post => (
+      <EpisodeCard title={post.data.title} slug={post.id} date={post.data.date} description={post.data.description} type="blog" />
+    ))}
+  </section>
+</Base>

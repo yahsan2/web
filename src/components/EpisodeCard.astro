@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  date: string;
+  description?: string;
+  type: 'podcast' | 'blog';
+}
+const { title, slug, date, description, type } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const href = `${base}${type}/${slug}/`;
+---
+<article style="padding:1rem 0;border-bottom:1px solid var(--color-border);">
+  <time datetime={date}>{date}</time>
+  <h3 style="margin-top:0.25rem;"><a href={href}>{title}</a></h3>
+  {description && <p style="color:var(--color-muted);font-size:0.9rem;">{description}</p>}
+</article>
